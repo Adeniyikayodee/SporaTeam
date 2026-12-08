@@ -30,7 +30,7 @@ Data and results go to `data/science/` and are not committed. Set `SPORA_ROOT` t
 | E2 | Does DNA predict unseen fungal families? | Taxonomy pooling | **Failed** (DNA minus taxonomy -0.008, 95% interval -0.010 to -0.006; no better than shuffled DNA) |
 | E3 | Do wet- and dry-released fungi respond to weather as release physics predicts? | Index shuffles within site x quarter | **Passed**: wet:dry log ratio rises 0.63 per index unit (0.42 to 0.88), beats all 200 shuffles; 1,706 samples, 35 sites, 59% of reads assigned. Driven by dry conidia falling (-0.50). Richness does not cancel: it falls (-0.34). Forward skill small (dELPD 0.006, -0.006 to 0.017) |
 | E3b | Is the E3 signal robust? | Region, grouping, depth, index halves | **Passed**: leave-one-region-out 0.55 to 0.76, all intervals above 0; class-only dry group 0.65; >=1,000 reads 0.63; wet index alone 0.41, dry index alone 0.32 |
-| E2b | Do frozen ITS foundation-model embeddings predict unseen families? | Taxonomy, permuted embeddings | Planned |
+| E2b | Do frozen ITS foundation-model embeddings predict unseen families? | Taxonomy, permuted embeddings | **Invalid and failed**: embedding 1-NN genus accuracy 0.874 below 5-mers 0.899 (sanity); embedding minus taxonomy -0.0095 (-0.0128 to -0.0067), no better than permuted |
 | E4 | Do wind footprints beat fixed windows? | Best fixed window | Planned |
 | E5 | Can sources be recovered in a digital twin? | Habitat prior | Planned |
 | E6 | Does model-based placement add information? | Plain clustering | Planned |
