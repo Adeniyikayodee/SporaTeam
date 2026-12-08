@@ -37,6 +37,7 @@ case "${1:-}" in
     "$PY" "$HERE/data/download.py"
     "$PY" "$HERE/data/build_table.py"
     "$PY" "$HERE/data/build_lineages.py"
+    "$PY" "$HERE/data/fetch_hourly.py"
     ;;
   list)
     ls "$HERE"/experiments/e[0-9]*_*.py 2>/dev/null | xargs -n1 basename | sed 's/\.py$//'
