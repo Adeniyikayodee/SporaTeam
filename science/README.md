@@ -28,7 +28,7 @@ Data and results go to `data/science/` and are not committed. Set `SPORA_ROOT` t
 | E1 | Does weather predict future samples? | Site + season + depth + previous sample | **Failed**, but its noise estimate had a bug, so E1b replaces it |
 | E1b | Same test with time-aware tuning and climate-zone effects | Same baseline | **Failed** (dELPD -0.032, 95% interval -0.076 to 0.009) |
 | E2 | Does DNA predict unseen fungal families? | Taxonomy pooling | **Failed** (DNA minus taxonomy -0.008, 95% interval -0.010 to -0.006; no better than shuffled DNA) |
-| E3 | Do wet- and dry-released fungi respond to weather as release physics predicts? | Index shuffles within site x quarter | Planned |
+| E3 | Do wet- and dry-released fungi respond to weather as release physics predicts? | Index shuffles within site x quarter | **Passed**: wet:dry log ratio rises 0.63 per index unit (0.42 to 0.88), beats all 200 shuffles; 1,706 samples, 35 sites, 59% of reads assigned. Driven by dry conidia falling (-0.50). Richness does not cancel: it falls (-0.34). Forward skill small (dELPD 0.006, -0.006 to 0.017) |
 | E2b | Do frozen ITS foundation-model embeddings predict unseen families? | Taxonomy, permuted embeddings | Planned |
 | E4 | Do wind footprints beat fixed windows? | Best fixed window | Planned |
 | E5 | Can sources be recovered in a digital twin? | Habitat prior | Planned |
