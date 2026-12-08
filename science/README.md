@@ -28,12 +28,13 @@ Data and results go to `data/science/` and are not committed. Set `SPORA_ROOT` t
 | E1 | Does weather predict future samples? | Site + season + depth + previous sample | **Failed**, but its noise estimate had a bug, so E1b replaces it |
 | E1b | Same test with time-aware tuning and climate-zone effects | Same baseline | **Failed** (dELPD -0.032, 95% interval -0.076 to 0.009) |
 | E2 | Does DNA predict unseen fungal families? | Taxonomy pooling | **Failed** (DNA minus taxonomy -0.008, 95% interval -0.010 to -0.006; no better than shuffled DNA) |
-| E3 | Do better inputs add skill? | Climate | Planned |
+| E3 | Do wet- and dry-released fungi respond to weather as release physics predicts? | Index shuffles within site x quarter | Planned |
+| E2b | Do frozen ITS foundation-model embeddings predict unseen families? | Taxonomy, permuted embeddings | Planned |
 | E4 | Do wind footprints beat fixed windows? | Best fixed window | Planned |
 | E5 | Can sources be recovered in a digital twin? | Habitat prior | Planned |
 | E6 | Does model-based placement add information? | Plain clustering | Planned |
 
-Run E3 onward only if E1 or E2 passes. **Both have failed as specified, so E3 to E6 are on hold.** E2 covered only the 3,592 common OTUs with a known family, so it did not test truly unnamed lineages.
+The old gate (E3 onward only if E1 or E2 passes) is replaced: E3 and E2b are new hypotheses motivated by the failure analysis, not reruns. E4 to E6 stay on hold. E2 covered only the 3,592 common OTUs with a known family, so it did not test truly unnamed lineages.
 
 ## Rules for every experiment
 
@@ -44,6 +45,9 @@ Run E3 onward only if E1 or E2 passes. **Both have failed as specified, so E3 to
 5. Report uncertainty by resampling whole sites.
 6. Write results to `data/science/e<N>_results.json`, including failures.
 7. If a pass mark changes after seeing results, record it as a new experiment.
+8. Commit the frozen script before its first run. The commit time is the preregistration.
+9. A new model must recover known parameters from simulated data before its result counts.
+10. E0d, E3 and E2b primaries are Holm-corrected together; everything else is secondary.
 
 ## Layout
 
