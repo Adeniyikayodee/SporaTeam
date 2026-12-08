@@ -24,6 +24,7 @@ Data and results go to `data/science/` and are not committed. Set `SPORA_ROOT` t
 | E0 | Is the data table clean and complete? | Integrity checks | Built |
 | E0b | How much of the signal is predictable? | Forward baseline | **Invalid comparison**: baseline used sequencing depth, ceiling did not. Kept on record |
 | E0c | Same ceiling with depth removed from both sides | Site + season + previous sample | Achieved R² 0.25. Ceiling 0.68 from only 29 pairs 0 to 3 days apart (possible lab-batch inflation); 0.32 at 4 to 10 days, where headroom is unproven (0.08, interval -0.06 to 0.21) |
+| E0d | How much within-site variance is counting noise, persistent or fast? | Recovery test, shuffled dates | **Invalid**: persistent variance recovered at 1.27 (limit 1.10) and survived date shuffling. Secondary: counting noise near 0, white share 0.74 (recovered at 0.96), Taylor slope 1.88 (1.85 to 1.90) |
 | E1 | Does weather predict future samples? | Site + season + depth + previous sample | **Failed**, but its noise estimate had a bug, so E1b replaces it |
 | E1b | Same test with time-aware tuning and climate-zone effects | Same baseline | **Failed** (dELPD -0.032, 95% interval -0.076 to 0.009) |
 | E2 | Does DNA predict unseen fungal families? | Taxonomy pooling | **Failed** (DNA minus taxonomy -0.008, 95% interval -0.010 to -0.006; no better than shuffled DNA) |
