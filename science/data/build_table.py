@@ -36,13 +36,13 @@ def build_tables():
     return samples, reads
 
 
-def fetch_site(site, lat, lon, start, end):
+def fetch_site(site, lat, lon, start, end, kind="daily", fields=DAILY):
     q = urllib.parse.urlencode({"latitude": lat, "longitude": lon, "start_date": start, "end_date": end,
-                                "daily": ",".join(DAILY), "timezone": "UTC"})
+                                kind: ",".join(fields), "timezone": "UTC"})
     for attempt in range(6):
         try:
             with urllib.request.urlopen(urllib.request.Request(f"{API}?{q}", headers={"User-Agent": "python-urllib"}), timeout=90) as r:
-                d = json.load(r)["daily"]
+                d = json.load(r)[kind]
             return pd.DataFrame(d).rename(columns={"time": "date"}).assign(site=site, date=lambda x: pd.to_datetime(x.date))
         except urllib.error.HTTPError as e:
             if e.code != 429 and e.code < 500:
