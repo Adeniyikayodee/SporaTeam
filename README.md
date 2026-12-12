@@ -4,21 +4,23 @@ Spora studies how weather shapes the fungi found in air, using public DNA and cl
 
 Airborne fungi affect crops, forests and human health, and most species have no name. We test how much of their variation across sites and weeks can be explained from open data. Each experiment has a fixed pass mark, and every result is recorded, including failures.
 
+Spora began at [EcoHack 2026](https://www.ecohack.co.uk/) in London.
+
 | Sampler concept | Placement simulation |
 |---|---|
 | ![Passive air sampler in a 3D forest](media/sampler.gif) | ![Sampler placement on an Amazon landscape](media/landscape.gif) |
 
 ## Results
 
-Data: 2,112 air samples from 47 sites, 2018 to 2021, from the Global Spore Sampling Project [1, 2].
+The experiments use 2,112 air samples collected at 47 sites from 2018 to 2021 by the Global Spore Sampling Project [1, 2].
 
 | Experiment | Question | Result |
 |---|---|---|
 | E1b | Does daily weather improve forecasts of fungal richness? | Failed |
 | E2 | Does DNA sequence predict where unseen families occur? | Failed |
-| E0d | How much weekly variation is noise? | Invalid: recovery check failed |
-| E2b | Do pretrained DNA embeddings improve on E2? | Invalid: sanity check failed |
-| E3 | Do wet-discharged and dry-released fungi respond to weather as release physics predicts? | Passed: 0.63 (95% interval 0.42 to 0.88) |
+| E0d | How much weekly variation is noise? | Invalid, recovery check failed |
+| E2b | Do pretrained DNA embeddings improve on E2? | Invalid, sanity check failed |
+| E3 | Do wet-discharged and dry-released fungi respond to weather as release physics predicts? | Passed, coefficient 0.63 (95% interval 0.42 to 0.88) |
 | E3b | Is E3 robust to region, grouping and depth? | Passed |
 | E3c | Could E3 be a sampler artefact or a single-genus effect? | Specified, not yet run |
 
@@ -70,6 +72,20 @@ To view the interactive demo, open [package/index.html](package/index.html) in a
 | RestREco [3] | UK woodland soil fungi in `demo/` |
 
 AlphaEarth Foundations embeddings are produced by Google and Google DeepMind.
+
+## Background
+
+Spora was created at EcoHack, a weekend hackathon on ecosystem resilience held in London from 20 to 22 November 2026. The event was delivered by [Nucleate UK](https://www.ecohack.co.uk/) and powered by the [Advanced Research and Invention Agency](https://www.aria.org.uk/) (ARIA). It explored ARIA's Engineering Ecosystem Resilience opportunity space.
+
+The team entered the AI track, which asked how AI can help predict where and how to intervene in wild species and ecosystems. The weekend produced the sampler concept, the placement simulation and the first satellite benchmarks. The experiments in `science/` were developed after the event.
+
+The original hackathon repository is [j-zach/Spora](https://github.com/j-zach/Spora).
+
+## Team
+
+- [Kayode Adeniyi](https://github.com/Adeniyikayodee)
+- [Josh Zacharias](https://github.com/j-zach)
+- [Jammaj03](https://github.com/Jammaj03)
 
 ## References
 
