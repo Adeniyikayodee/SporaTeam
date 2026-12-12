@@ -207,6 +207,7 @@ science/run.sh e3b     # robustness
 science/run.sh e3c     # sampler artefact test
 science/run.sh e3d     # effect sizes
 .venv/bin/python science/figures/fig_release.py
+.venv/bin/python science/figures/fig_paper.py
 ```
 
 E2b needs a separate environment with torch 2.1.1, torchtext 0.16.1, transformers 4.29.2 and pyarrow below 18, plus a clone of BarcodeMAE-plus and its encoder checkpoint.
