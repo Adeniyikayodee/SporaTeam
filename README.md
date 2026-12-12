@@ -77,15 +77,20 @@ AlphaEarth Foundations embeddings are produced by Google and Google DeepMind.
 
 Spora was created at EcoHack, a weekend hackathon on ecosystem resilience held in London from 20 to 22 November 2026. The event was delivered by [Nucleate UK](https://www.ecohack.co.uk/) and powered by the [Advanced Research and Invention Agency](https://www.aria.org.uk/) (ARIA). It explored ARIA's Engineering Ecosystem Resilience opportunity space.
 
-The team entered the AI track, which asked how AI can help predict where and how to intervene in wild species and ecosystems. The weekend produced the sampler concept, the placement simulation and the first satellite benchmarks. The experiments in `science/` were developed after the event.
+The team entered the AI track, which asked how AI can help predict where and how to intervene in wild species and ecosystems. Over the weekend the team combined satellite embeddings with soil DNA to map fungal diversity, traced the supporting literature in a TuringDB graph, and proposed low-cost air samplers to extend the data. The experiments in `science/` were developed after the event.
 
-The original hackathon repository is [j-zach/Spora](https://github.com/j-zach/Spora).
+The hackathon work is kept in the [original repository](https://github.com/j-zach/Spora).
 
 ## Team
 
-- [Kayode Adeniyi](https://github.com/Adeniyikayodee)
-- [Josh Zacharias](https://github.com/j-zach)
-- [Jammaj03](https://github.com/Jammaj03)
+Spora was built at EcoHack by a team of six, listed alphabetically by surname.
+
+- Matias Ademaj
+- Kayode Adeniyi
+- Rosie Elliott
+- Aliya Ihsantika Santosa
+- Alexander Tonkin
+- Josh Zacharias
 
 ## References
 
