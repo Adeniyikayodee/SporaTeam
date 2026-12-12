@@ -1,4 +1,4 @@
-"""E0: one tidy sample table from GSSP air DNA, plus daily ERA5-based weather for each site.
+"""E0: one tidy sample table from GSSP air DNA, plus daily Open-Meteo weather for each site.
 
 Usage: SPORA_ROOT=<folder containing data/gssp/occurrence.txt> python science/data/build_table.py
 Writes data/science/{samples,reads,weather}.parquet under SPORA_ROOT.
@@ -19,6 +19,7 @@ API = "https://archive-api.open-meteo.com/v1/archive"
 DAILY = ["precipitation_sum", "temperature_2m_mean", "relative_humidity_2m_mean", "vapour_pressure_deficit_max",
          "wind_speed_10m_mean", "wind_direction_10m_dominant", "shortwave_radiation_sum", "soil_moisture_0_to_7cm_mean"]
 LAG_DAYS = 14
+MODEL = {"models": os.environ["WEATHER_MODEL"]} if "WEATHER_MODEL" in os.environ else {}  # default blends IFS and ERA5
 
 
 def build_tables():
@@ -38,7 +39,7 @@ def build_tables():
 
 def fetch_site(site, lat, lon, start, end, kind="daily", fields=DAILY):
     q = urllib.parse.urlencode({"latitude": lat, "longitude": lon, "start_date": start, "end_date": end,
-                                kind: ",".join(fields), "timezone": "UTC"})
+                                kind: ",".join(fields), "timezone": "UTC", **MODEL})
     for attempt in range(6):
         try:
             with urllib.request.urlopen(urllib.request.Request(f"{API}?{q}", headers={"User-Agent": "python-urllib"}), timeout=90) as r:

@@ -67,7 +67,7 @@ To view the interactive demo, open [package/index.html](package/index.html) in a
 | Source | Use |
 |---|---|
 | Global Spore Sampling Project [1, 2] | Airborne fungal DNA |
-| ERA5, through [Open-Meteo](https://open-meteo.com/) | Daily and hourly weather |
+| ECMWF IFS and ERA5, through [Open-Meteo](https://open-meteo.com/) | Daily and hourly weather |
 | [GBIF](https://www.gbif.org/) backbone | Fungal taxonomy |
 | [TESSERA](https://github.com/ucam-eo/tessera) and [AlphaEarth](https://developers.google.com/earth-engine/guides/aef_on_gcs_readme) | Satellite embeddings in `demo/` |
 | RestREco [3] | UK woodland soil fungi in `demo/` |

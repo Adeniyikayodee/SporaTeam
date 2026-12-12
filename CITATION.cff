@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it as below. All authors contributed equally."
 type: software
 title: "Spora"
-abstract: "How weather shapes airborne fungal communities, tested on public DNA and ERA5 climate data."
+abstract: "How weather shapes airborne fungal communities, tested on public DNA and weather data."
 authors:
   - family-names: Adeniyi
     given-names: Kayode
@@ -23,4 +23,5 @@ keywords:
   - airborne fungi
   - environmental DNA
   - bioaerosols
+  - ECMWF IFS
   - ERA5

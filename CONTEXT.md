@@ -23,7 +23,7 @@ Three possible explanations were tested separately. Each test was specified befo
 |---|---|---|
 | Global Spore Sampling Project (Ovaskainen et al. 2024, *Scientific Data* and *Nature*) | 2,112 samples of airborne fungal DNA from cyclone samplers (24 m³ of air each) at 47 sites, 2018 to 2021, with 27,954 species-level OTUs and their ITS sequences | Response variables |
 | GBIF backbone | Phylum to genus for each OTU name (genus known for 11,565 OTUs, family for 16,798) | Taxonomy, release groups |
-| ERA5 through the Open-Meteo archive | Daily weather, plus hourly boundary-layer height, precipitation, humidity, wind and gusts reduced to day and night features in local solar time | Predictors |
+| Open-Meteo archive, default models | ECMWF IFS at 9 km for rain, humidity, wind, gusts and temperature, and ERA5 for boundary-layer height. Daily weather, plus hourly boundary-layer height, precipitation, humidity, wind and gusts reduced to day and night features in local solar time | Predictors |
 | BarcodeMAE+ (Safari et al., arXiv 2609.35877), UNITE+INSD encoder | Frozen 768-dimension CLS embeddings for all OTUs (checkpoint SHA-256 starts `fbee3c71` and ends `fb404`) | E2b features |
 
 All data are public and can be rebuilt with `science/run.sh data`. Outputs are written to `data/science/` and are not committed.
@@ -171,7 +171,8 @@ The rebuilt data reproduced E0c and E2 exactly.
 - **Collection effects.** Humidity may change how efficiently the sampler collects dry spores or how well their DNA is extracted. Either would produce the same sign as E3, and E3c did not rule them out.
 - **Asymmetric effect.** The ratio moves mainly because dry conidia decline. The rise in wet-discharged taxa alone is not significant.
 - **Rain.** The association was not confirmed in samples with under 1 mm of rain, where the interval is wide.
-- **Weather resolution.** ERA5 resolves about 25 to 30 km. Local microclimate is not observed.
+- **Weather source.** Earlier versions of this document and the E3c registration named ERA5 as the only source. Open-Meteo supplied IFS for every E3 signal except boundary-layer height. With ERA5 alone, E3 gives 0.68 (0.43 to 0.94) and the same E3c tests pass and fail.
+- **Weather resolution.** The models resolve about 9 km (IFS) and 31 km (ERA5). Local microclimate is not observed.
 - **Effect size.** Variance explained and effects in physical units are not reported.
 - **Group definitions.** Assignment by class is coarse. Some AW classes contain splash-dispersed or slime-dispersed asexual taxa, and 41% of reads are unassigned.
 - **Single dataset.** The results have not been replicated on independent data.

@@ -1,4 +1,4 @@
-"""Hourly ERA5 per site, reduced to daily release-physics features in local solar time.
+"""Hourly Open-Meteo weather per site (IFS, with ERA5 boundary-layer height), reduced to daily release-physics features in local solar time.
 
 Writes data/science/physics.parquet: one row per site and day.
 """
