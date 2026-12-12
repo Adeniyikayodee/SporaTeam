@@ -28,7 +28,7 @@ In humid, calm conditions the mix shifts toward wet-discharged fungi, mainly bec
 
 ### Limitations
 
-- Humidity may change how well the sampler collects dry spores. E3c tests this.
+- Humidity may change how well the sampler collects dry spores. E3c tests this and is [registered on OSF](https://doi.org/10.17605/OSF.IO/WBZV5).
 - *Cladosporium* supplies 72% of reads in the dry-released group.
 - All results come from one dataset and have not been replicated.
 

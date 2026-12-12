@@ -30,7 +30,7 @@ All data are public and can be rebuilt with `science/run.sh data`. Outputs are w
 
 ## 3. Practice
 
-1. **Specification before analysis.** Each script states its split, target, metric, pass mark and negative control, and is committed before the first run. The specifications are not externally preregistered, and E1 had already used the same samples.
+1. **Specification before analysis.** Each script states its split, target, metric, pass mark and negative control, and is committed before the first run. E3c is also [registered on OSF](https://doi.org/10.17605/OSF.IO/WBZV5). The earlier specifications are not externally registered. E1 had already used the same samples.
 2. **Recovery before inference.** New models must recover known parameters from simulated data before their results count.
 3. **Uncertainty by site.** Intervals come from bootstrapping whole sites, or whole families in E2 and E2b.
 4. **Negative controls.** Weather is shuffled within site and calendar quarter, dates within site, and sequences across OTUs.
