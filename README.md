@@ -85,12 +85,12 @@ The hackathon work is kept in the [original repository](https://github.com/j-zac
 
 Spora was built at EcoHack by a team of six, listed alphabetically by surname.
 
-- Matias Ademaj
-- Kayode Adeniyi
-- Rosie Elliott
-- Aliya Ihsantika Santosa
-- Alexander Tonkin
-- Josh Zacharias
+- [Matias Ademaj](https://www.linkedin.com/in/matias-ademaj-b6950a1a3/)
+- [Kayode Adeniyi](https://www.linkedin.com/in/kadeniyi/)
+- [Rosie Elliott](https://www.linkedin.com/in/rosie-elliott-1a505b197/)
+- [Aliya Ihsantika Santosa](https://www.linkedin.com/in/aliya-santosa/)
+- [Alexander Tonkin](https://www.linkedin.com/in/alextonkin/)
+- [Josh Zacharias](https://www.linkedin.com/in/josh-zacharias/)
 
 ## References
 
