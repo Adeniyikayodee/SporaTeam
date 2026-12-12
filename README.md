@@ -179,6 +179,7 @@ node record.mjs                                  # re-records media/
 | Path | Contents |
 |---|---|
 | `demo/` | Real airborne DNA benchmark, UK benchmark, tropical simulation (Python) |
+| [`science/`](science/README.md) | Airborne fungi predictability experiments, including failed ones |
 | `showcase/` | Vite + three.js app: Field, Pitch, Landscape, Evidence |
 | `showcase/src/sampler/` | 3D passive airborne eDNA sampler and forest |
 | `package/` | Single-file offline build |
