@@ -66,7 +66,7 @@ The rebuilt data reproduced E0c and E2 exactly. E0c: achieved forward R² 0.247;
 
 **Groups**, after Elbert et al. (2007, *ACP* 7:4569):
 - Active wet discharge (AW): Agaricomycetes, Sordariomycetes, Leotiomycetes, Pezizomycetes.
-- Dry-released conidia (DD): 14 genera including *Cladosporium*, *Alternaria*, *Epicoccum*, *Aspergillus* and *Penicillium*. Genus overrides class.
+- Dry-released conidia (DD): 14 listed genera, 10 present in the data. *Cladosporium* holds 72% of the group's reads, *Alternaria* 21% and *Aspergillus* 4%. *Epicoccum*, *Botrytis*, *Pithomyces* and *Ulocladium* match no OTU. Genus overrides class.
 - 59% of reads were assigned to a group.
 
 **Target.** r = log((AW + 0.5) / (DD + 0.5)) per sample. Sequencing depth largely cancels.
@@ -130,6 +130,7 @@ The rebuilt data reproduced E0c and E2 exactly. E0c: achieved forward R² 0.247;
 - **Asymmetric effect.** The ratio moves mostly because dry conidia fall. The rise in wet-discharged taxa alone is not significant.
 - **Coarse forcing.** ERA5 resolves about 25 to 30 km and hourly boundary layers. Local microclimate is not observed.
 - **Effect size.** Variance explained and effects in physical units are not yet reported.
+- **One dominant genus.** The dry group is mostly *Cladosporium*, and E3b never removed it.
 - **Group definitions.** Class-level assignment is coarse. Some AW classes contain splash- or slime-dispersed asexual taxa, and 41% of reads are unassigned.
 - **Single dataset.** There is no independent replication, and the code has not yet been reviewed by a second analyst.
 - **Prior knowledge.** That dry conidia decline with humidity is established in aerobiology. The contribution is the DNA-based, multi-continent, preregistered test of the mechanism split, and the link to the failure of richness forecasts.
