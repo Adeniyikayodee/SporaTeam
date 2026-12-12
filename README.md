@@ -83,10 +83,10 @@ The hackathon work is kept in the [original repository](https://github.com/j-zac
 
 ## Team
 
-Spora was built at EcoHack by a team of six. All authors contributed equally and are listed alphabetically by surname.
+Spora was built at EcoHack by a team of six. All authors contributed equally. Kayode Adeniyi is the first author, and the others are listed alphabetically by surname.
 
-- [Matias Ademaj](https://www.linkedin.com/in/matias-ademaj-b6950a1a3/)
 - [Kayode Adeniyi](https://www.linkedin.com/in/kadeniyi/)
+- [Matias Ademaj](https://www.linkedin.com/in/matias-ademaj-b6950a1a3/)
 - [Rosie Elliott](https://www.linkedin.com/in/rosie-elliott-1a505b197/)
 - [Aliya Ihsantika Santosa](https://www.linkedin.com/in/aliya-santosa/)
 - [Alexander Tonkin](https://www.linkedin.com/in/alextonkin/)
@@ -96,11 +96,11 @@ Spora was built at EcoHack by a team of six. All authors contributed equally and
 
 Please cite this work as follows. GitHub also offers APA and BibTeX formats under "Cite this repository".
 
-> Ademaj, M., Adeniyi, K., Elliott, R., Santosa, A. I., Tonkin, A., & Zacharias, J. (2026). *Spora* [Computer software]. https://github.com/Adeniyikayodee/SporaTeam
+> Adeniyi, K., Ademaj, M., Elliott, R., Santosa, A. I., Tonkin, A., & Zacharias, J. (2026). *Spora* [Computer software]. https://github.com/Adeniyikayodee/SporaTeam
 
 ```bibtex
 @software{spora2026,
-  author = {Ademaj, Matias and Adeniyi, Kayode and Elliott, Rosie and Santosa, Aliya Ihsantika and Tonkin, Alexander and Zacharias, Josh},
+  author = {Adeniyi, Kayode and Ademaj, Matias and Elliott, Rosie and Santosa, Aliya Ihsantika and Tonkin, Alexander and Zacharias, Josh},
   title  = {Spora},
   year   = {2026},
   url    = {https://github.com/Adeniyikayodee/SporaTeam},

@@ -1,13 +1,13 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite it as below. All authors contributed equally and are listed alphabetically."
+message: "If you use this work, please cite it as below. All authors contributed equally."
 type: software
 title: "Spora"
 abstract: "How weather shapes airborne fungal communities, tested on public DNA and ERA5 climate data."
 authors:
-  - family-names: Ademaj
-    given-names: Matias
   - family-names: Adeniyi
     given-names: Kayode
+  - family-names: Ademaj
+    given-names: Matias
   - family-names: Elliott
     given-names: Rosie
   - family-names: Santosa
