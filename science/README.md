@@ -46,7 +46,7 @@ The old gate (E3 onward only if E1 or E2 passes) is replaced: E3 and E2b are new
 5. Report uncertainty by resampling whole sites.
 6. Write results to `data/science/e<N>_results.json`, including failures.
 7. If a pass mark changes after seeing results, record it as a new experiment.
-8. Commit the frozen script before its first run. The commit time is the preregistration.
+8. Commit the frozen script before its first run. Call this pre-specified; only an external registration counts as preregistration.
 9. A new model must recover known parameters from simulated data before its result counts.
 10. E0d, E3 and E2b primaries are Holm-corrected together; everything else is secondary.
 

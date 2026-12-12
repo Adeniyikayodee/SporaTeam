@@ -9,7 +9,7 @@ Can we predict which fungi are in the air, where and when, from public data alon
 - **E1/E1b:** daily weather did not improve forward forecasts of weekly airborne OTU richness beyond site, season, sequencing depth and the previous sample (dELPD -0.032, 95% interval -0.076 to 0.009).
 - **E2:** ITS 5-mer features did not predict the site occupancy of held-out fungal families better than higher taxonomy (-0.008, -0.010 to -0.006), and were no better than permuted sequences.
 
-We asked why they failed. Three explanations were turned into separate preregistered tests:
+We asked why they failed. Three explanations were turned into separate tests, each specified before its analysis:
 
 | Claim | Explanation for the failure | Test |
 |---|---|---|
@@ -30,7 +30,7 @@ All data are public and rebuilt by `science/run.sh data`. Outputs are written to
 
 ## 3. Practice
 
-1. **Preregistration by commit.** Each experiment's split, target, metric, pass mark and negative control are written in the script's docstring and committed before the first run. The commit time is the preregistration.
+1. **Specification before analysis.** Each experiment's split, target, metric, pass mark and negative control are written in the script's docstring and committed before the first run. These are local commits, not an external preregistration. E1 had already used the same samples.
 2. **Recovery before inference.** New models must recover known parameters from simulated data before their results count.
 3. **Uncertainty by site.** Intervals come from bootstrapping whole sites (or whole families in E2/E2b), never individual samples.
 4. **Negative controls.** Weather is shuffled within site × calendar quarter, dates within site, and sequences across OTUs.
@@ -133,7 +133,7 @@ The rebuilt data reproduced E0c and E2 exactly. E0c: achieved forward R² 0.247;
 - **One dominant genus.** The dry group is mostly *Cladosporium*, and E3b never removed it.
 - **Group definitions.** Class-level assignment is coarse. Some AW classes contain splash- or slime-dispersed asexual taxa, and 41% of reads are unassigned.
 - **Single dataset.** There is no independent replication, and the code has not yet been reviewed by a second analyst.
-- **Prior knowledge.** That dry conidia decline with humidity is established in aerobiology. The contribution is the DNA-based, multi-continent, preregistered test of the mechanism split, and the link to the failure of richness forecasts.
+- **Prior knowledge.** That dry conidia decline with humidity is established in aerobiology. The contribution is the DNA-based, multi-continent, pre-specified test of the mechanism split, and the link to the failure of richness forecasts.
 - **E2/E2b scope.** Only common OTUs with known families were tested, not truly unnamed lineages. Fine-tuned (rather than frozen) encoders were not tested.
 
 ## 7. Next steps, in priority order
@@ -142,7 +142,7 @@ The rebuilt data reproduced E0c and E2 exactly. E0c: achieved forward R² 0.247;
 2. Report variance explained, and effects per physical unit (e.g. per 10% minimum humidity).
 3. A frozen sampler-artefact test, e.g. whether non-fungal reads or spore size show the same humidity response.
 4. Replication on an independent record: national spore-count networks, or archived aerosol filters (*Nat. Commun.* 2025, doi:10.1038/s41467-025-67676-7).
-5. Manuscript: methods from the frozen docstrings, Figures `fig_release` and `fig_embeddings`, and preregistration commit times. Target bioRxiv (Ecology) and/or arXiv q-bio.PE, then a journal such as *Ecology Letters*, *Methods in Ecology and Evolution* or *PNAS Nexus*. Agree authorship with the original team first.
+5. Manuscript: methods from the frozen docstrings, Figures `fig_release` and `fig_embeddings`, and spec commit times. Target bioRxiv (Ecology) and/or arXiv q-bio.PE, then a journal such as *Ecology Letters*, *Methods in Ecology and Evolution* or *PNAS Nexus*. Agree authorship with the original team first.
 
 Deferred and out of scope for this paper: wind footprints (E4), source inversion (E5), sampler placement (E6), and OCELOT-scale pretraining.
 
