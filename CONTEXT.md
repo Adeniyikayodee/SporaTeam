@@ -147,7 +147,23 @@ The rebuilt data reproduced E0c and E2 exactly.
 
 **Exploratory contrast.** The log ratio of *Alternaria* to *Cladosporium* falls as the weather index rises (−0.49, −0.89 to −0.13, 1,287 samples, 30 sites). *Alternaria* has the larger spores. Size-dependent release, deposition or collection could each produce this pattern.
 
-### 4.6 E2b, pretrained embeddings (C3)
+### 4.6 E3d, effect sizes
+
+**Outcome.** Exploratory, with no pass mark. Written after E3 and E3c.
+
+One standard deviation of the index (0.66) goes with a 51% higher ratio (31% to 77%). The index explains 1.0% of residual variance (0.4% to 1.8%).
+
+| Signal, fitted alone | Step | Change in ratio (95% interval) |
+|---|---|---|
+| Night rain | 0 to 5 mm | +100% (2% to 282%) |
+| Minimum humidity | +10 points | +27% (13% to 45%) |
+| Night humidity | +10 points | +23% (1% to 48%) |
+| Maximum gust | +5 m/s | −19% (−33% to −7%) |
+| Boundary-layer height | +500 m | −25% (−40% to −11%) |
+
+The signals are correlated, so these effects should not be added.
+
+### 4.7 E2b, pretrained embeddings (C3)
 
 **Outcome.** Invalid, and the primary test failed.
 
@@ -173,7 +189,7 @@ The rebuilt data reproduced E0c and E2 exactly.
 - **Rain.** The association was not confirmed in samples with under 1 mm of rain, where the interval is wide.
 - **Weather source.** Earlier versions of this document and the E3c registration named ERA5 as the only source. Open-Meteo supplied IFS for every E3 signal except boundary-layer height. With ERA5 alone, E3 gives 0.68 (0.43 to 0.94) and the same E3c tests pass and fail.
 - **Weather resolution.** The models resolve about 9 km (IFS) and 31 km (ERA5). Local microclimate is not observed.
-- **Effect size.** Variance explained and effects in physical units are not reported.
+- **Effect size.** The index explains 1.0% of the variance left after site, season and depth (E3d). It says little about a single sample.
 - **Group definitions.** Assignment by class is coarse. Some AW classes contain splash-dispersed or slime-dispersed asexual taxa, and 41% of reads are unassigned.
 - **Single dataset.** The results have not been replicated on independent data.
 - **Prior knowledge.** The decline of dry conidia with humidity is established in aerobiology. This work adds a DNA-based test across continents with a specification fixed before analysis.
@@ -189,6 +205,7 @@ science/run.sh e0d     # noise floor
 science/run.sh e3      # release physics
 science/run.sh e3b     # robustness
 science/run.sh e3c     # sampler artefact test
+science/run.sh e3d     # effect sizes
 .venv/bin/python science/figures/fig_release.py
 ```
 
