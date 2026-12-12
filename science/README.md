@@ -1,6 +1,6 @@
 # Fungal modelling experiments
 
-The computational programme for predicting when and where fungal lineages appear in air DNA, using public data and no new field sampling. The scientific plan is in the [protocol](https://claude.ai/artifact/XCKyyFWbAkcTdPtF1QrDnf). The older analysis stays in `demo/` and `notebooks/`.
+The computational programme for predicting when and where fungal lineages appear in air DNA, using public data and no new field sampling. The research context is in [`CONTEXT.md`](../CONTEXT.md). The older analysis stays in `demo/` and `notebooks/`.
 
 ## Run
 
