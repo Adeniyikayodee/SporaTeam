@@ -32,6 +32,7 @@ Data and results go to `data/science/` and are not committed. Set `SPORA_ROOT` t
 | E3b | Is the E3 signal robust? | Region, grouping, depth, index halves | **Passed**: leave-one-region-out 0.55 to 0.76, all intervals above 0; class-only dry group 0.65; >=1,000 reads 0.63; wet index alone 0.41, dry index alone 0.32 |
 | E3c | Is E3 a sampler artefact or a one-genus effect? | Simulated sampler-only effect | **Primary failed, inconclusive**: earlier weather 0.23 (-0.07 to 0.53), power 0.42 at 0.3. Low-rain samples failed, 0.33 (-0.21 to 0.90). Temperature-adjusted passed, 0.63 (0.40 to 0.89). Without Cladosporium passed, 0.88 (0.56 to 1.21) |
 | E3d | How large is the E3 effect? | None, exploratory | One standard deviation of the index gives a 51% higher ratio (31% to 77%); the index explains 1.0% of residual variance (0.4% to 1.8%) |
+| E3e | Does the amount of dry-released DNA fall, or only its share? | Simulated null | **Passed**: -1.55 (-2.02 to -1.12), 2,509 samples, 43 sites. Wet-discharged DNA also fell, -1.21 (-1.65 to -0.80) |
 | E2b | Do frozen ITS foundation-model embeddings predict unseen families? | Taxonomy, permuted embeddings | **Invalid and failed**: embedding 1-NN genus accuracy 0.874 below 5-mers 0.899 (sanity); embedding minus taxonomy -0.0095 (-0.0128 to -0.0067), no better than permuted |
 | E4 | Do wind footprints beat fixed windows? | Best fixed window | Planned |
 | E5 | Can sources be recovered in a digital twin? | Habitat prior | Planned |

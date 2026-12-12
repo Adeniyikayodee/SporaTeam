@@ -24,8 +24,9 @@ The experiments use 2,112 air samples collected at 47 sites from 2018 to 2021 by
 | E3b | Is E3 robust to region, grouping and depth? | Passed |
 | E3c | Could E3 be a sampler artefact? | Inconclusive, primary test failed with 0.23 (95% interval −0.07 to 0.53) |
 | E3c | Does E3 hold without *Cladosporium* and after adjustment for temperature? | Passed, 0.88 and 0.63 |
+| E3e | Does the amount of dry-released DNA fall in humid, calm weather? | Passed, −1.55 (95% interval −2.02 to −1.12) |
 
-In humid, calm conditions the mix shifts toward wet-discharged fungi, mainly because dry-released spores decline. Forecast skill is close to zero.
+In humid, calm conditions the mix shifts toward wet-discharged fungi, mainly because dry-released fungi decline. DNA from wet-discharged fungi also falls, by less (E3e, [registered on OSF](https://doi.org/10.17605/OSF.IO/N6HXW)). Forecast skill is close to zero.
 
 ### Limitations
 

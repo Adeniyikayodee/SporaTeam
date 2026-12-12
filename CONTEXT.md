@@ -163,7 +163,23 @@ One standard deviation of the index (0.66) goes with a 51% higher ratio (31% to 
 
 The signals are correlated, so these effects should not be added.
 
-### 4.7 E2b, pretrained embeddings (C3)
+### 4.7 E3e, amount of dry-released DNA
+
+**Outcome.** Passed. The run passed its validity check.
+
+**Design.** GSSP added synthetic DNA (a spike) to each sample, so the ratio of fungal to spike reads estimates an amount. The model is the E3 model with sequencing run intercepts. Samples are selected without using fungal reads, and samples with none are kept. The plan is [registered on OSF](https://doi.org/10.17605/OSF.IO/N6HXW). A pass was expected, since the fall in share was known.
+
+| Log amount of DNA | Coefficient (95% interval) |
+|---|---|
+| Dry-released (primary) | −1.55 (−2.02 to −1.12) |
+| Wet-discharged | −1.21 (−1.65 to −0.80) |
+| All fungi | −1.43 (−1.86 to −1.04) |
+
+All rows use 2,509 samples from 43 sites. The primary estimate is −1.64 without rainwater samples, −1.56 without run intercepts and −1.50 in samples that meet the E3 thresholds. 44% of samples have no dry-released reads, so the coefficients are not percentage changes.
+
+**Interpretation.** Dry-released DNA falls in amount as well as in share. Wet-discharged DNA also falls, so the ratio rises because dry-released DNA falls further. Weaker mixing, washout by rain or lower recovery by the sampler could each lower both groups.
+
+### 4.8 E2b, pretrained embeddings (C3)
 
 **Outcome.** Invalid, and the primary test failed.
 
@@ -177,7 +193,7 @@ The signals are correlated, so these effects should not be added.
 
 ## 5. Synthesis
 
-1. **Composition responds to weather as release physics predicts.** The wet-to-dry ratio rises in humid, calm conditions. The effect is stable across regions, groupings, sequencing depth and index construction, and holds without *Cladosporium* and after adjustment for temperature. A sampler effect is not excluded.
+1. **Composition responds to weather as release physics predicts.** The wet-to-dry ratio rises in humid, calm conditions. The effect is stable across regions, groupings, sequencing depth and index construction, and holds without *Cladosporium* and after adjustment for temperature. The amount of DNA falls in both groups, and dry-released DNA falls further. A sampler effect is not excluded.
 2. **Richness falls in humid, calm conditions.** The cancellation proposed in C2 is not supported. Near-term forecast skill remains close to zero.
 3. **The ITS barcode adds no detectable biogeographic signal beyond taxonomy** in either representation tested.
 4. **Weekly sampling cannot separate persistent from fast dynamics.** A noise ceiling requires replicates or denser time series.
@@ -185,7 +201,7 @@ The signals are correlated, so these effects should not be added.
 ## 6. Limitations
 
 - **Collection effects.** Humidity may change how efficiently the sampler collects dry spores or how well their DNA is extracted. Either would produce the same sign as E3, and E3c did not rule them out.
-- **Asymmetric effect.** The ratio moves mainly because dry conidia decline. The rise in wet-discharged taxa alone is not significant.
+- **Asymmetric effect.** The ratio moves mainly because dry conidia decline. Wet-discharged taxa show no clear rise in share and fall in amount (E3e).
 - **Rain.** The association was not confirmed in samples with under 1 mm of rain, where the interval is wide.
 - **Weather source.** Earlier versions of this document and the E3c registration named ERA5 as the only source. Open-Meteo supplied IFS for every E3 signal except boundary-layer height. With ERA5 alone, E3 gives 0.68 (0.43 to 0.94) and the same E3c tests pass and fail.
 - **Weather resolution.** The models resolve about 9 km (IFS) and 31 km (ERA5). Local microclimate is not observed.
@@ -206,6 +222,7 @@ science/run.sh e3      # release physics
 science/run.sh e3b     # robustness
 science/run.sh e3c     # sampler artefact test
 science/run.sh e3d     # effect sizes
+science/run.sh e3e     # amount of dry-released DNA
 .venv/bin/python science/figures/fig_release.py
 .venv/bin/python science/figures/fig_paper.py
 ```
