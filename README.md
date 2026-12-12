@@ -17,7 +17,7 @@
 </tr>
 </table>
 
-**Run the demo:** open [`package/index.html`](package/index.html) in Chrome. One file, works offline. Presenter flow in [`package/README.md`](package/README.md).
+**Run the demo:** open [`package/index.html`](package/index.html) in Chrome. One file, works offline. Controls in [`package/README.md`](package/README.md).
 
 *Spore Atlas is a working name. Fungal fields in the tropical demo are simulated; see [Evidence](#evidence).*
 
@@ -181,7 +181,7 @@ node record.mjs                                  # re-records media/
 | `demo/` | Real airborne DNA benchmark, UK benchmark, tropical simulation (Python) |
 | `showcase/` | Vite + three.js app: Field, Pitch, Landscape, Evidence |
 | `showcase/src/sampler/` | 3D passive airborne eDNA sampler and forest |
-| `package/` | Single-file offline build and presenter notes |
+| `package/` | Single-file offline build |
 | `media/` | Demo recordings |
 
 ## Data
