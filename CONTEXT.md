@@ -142,7 +142,7 @@ The rebuilt data reproduced E0c and E2 exactly. E0c: achieved forward R² 0.247;
 2. Report variance explained, and effects per physical unit (e.g. per 10% minimum humidity).
 3. A frozen sampler-artefact test, e.g. whether non-fungal reads or spore size show the same humidity response.
 4. Replication on an independent record: national spore-count networks, or archived aerosol filters (*Nat. Commun.* 2025, doi:10.1038/s41467-025-67676-7).
-5. Manuscript: methods from the frozen docstrings, Figures `fig_release` and `fig_embeddings`, and spec commit times. Target bioRxiv (Ecology) and/or arXiv q-bio.PE, then a journal such as *Ecology Letters*, *Methods in Ecology and Evolution* or *PNAS Nexus*. Agree authorship with the original team first.
+5. Manuscript: methods from the frozen docstrings, Figures `fig_release` and `fig_embeddings`, and spec commit times.
 
 Deferred and out of scope for this paper: wind footprints (E4), source inversion (E5), sampler placement (E6), and OCELOT-scale pretraining.
 
