@@ -1,102 +1,125 @@
-# Predictability of airborne fungi: research context
+# Predictability of airborne fungi
 
-Status as of 12 December 2026. This document records the question, data, methods, results and open problems of the computational programme in `science/`, so that collaborators can audit, reproduce and extend it.
+This document describes the question, data, methods and results of the experiments in `science/`.
 
 ## 1. Question
 
-Can we predict which fungi are in the air, where and when, from public data alone? Two failed tests prompted the current work:
+Can public data predict which fungi are in the air, where and when? Two failed tests prompted the current work.
 
-- **E1/E1b:** daily weather did not improve forward forecasts of weekly airborne OTU richness beyond site, season, sequencing depth and the previous sample (dELPD -0.032, 95% interval -0.076 to 0.009).
-- **E2:** ITS 5-mer features did not predict the site occupancy of held-out fungal families better than higher taxonomy (-0.008, -0.010 to -0.006), and were no better than permuted sequences.
+- **E1 and E1b.** Daily weather did not improve forward forecasts of weekly airborne OTU richness beyond site, season, sequencing depth and the previous sample (dELPD −0.032, 95% interval −0.076 to 0.009).
+- **E2.** ITS 5-mer features did not predict the site occupancy of held-out fungal families better than higher taxonomy (−0.008, 95% interval −0.010 to −0.006). They did no better than permuted sequences.
 
-We asked why they failed. Three explanations were turned into separate tests, each specified before its analysis:
+Three possible explanations were tested separately. Each test was specified before its analysis.
 
 | Claim | Explanation for the failure | Test |
 |---|---|---|
 | C1 | Week-to-week variation is dominated by noise that no driver can explain | E0d |
-| C2 | Richness is the wrong target: lineages with different spore-release mechanisms respond to weather in opposite directions | E3, E3b |
+| C2 | Richness combines lineages whose spore-release mechanisms respond to weather in opposite directions | E3, E3b |
 | C3 | 5-mers are too weak a sequence representation | E2b |
 
 ## 2. Data
 
 | Source | Content | Use |
 |---|---|---|
-| Global Spore Sampling Project (Ovaskainen et al. 2024, *Sci. Data* 11:561; *Nature* 2024) | 2,112 samples of airborne fungal DNA from cyclone samplers (24 m³ of air each), 47 sites, 2018 to 2021; 27,954 species-level OTUs with ITS sequences | Response variables |
+| Global Spore Sampling Project (Ovaskainen et al. 2024, *Scientific Data* and *Nature*) | 2,112 samples of airborne fungal DNA from cyclone samplers (24 m³ of air each) at 47 sites, 2018 to 2021, with 27,954 species-level OTUs and their ITS sequences | Response variables |
 | GBIF backbone | Phylum to genus for each OTU name (genus known for 11,565 OTUs, family for 16,798) | Taxonomy, release groups |
-| ERA5 via Open-Meteo archive | Daily weather; hourly boundary-layer height, precipitation, humidity, wind and gusts, reduced to local-solar-time day and night features | Predictors |
-| BarcodeMAE+ (Safari et al., arXiv:2609.35877), UNITE+INSD encoder | Frozen 768-dimension CLS embeddings for all OTUs; checkpoint SHA-256 `fbee3c71...fb404` | E2b features |
+| ERA5 through the Open-Meteo archive | Daily weather, plus hourly boundary-layer height, precipitation, humidity, wind and gusts reduced to day and night features in local solar time | Predictors |
+| BarcodeMAE+ (Safari et al., arXiv 2609.35877), UNITE+INSD encoder | Frozen 768-dimension CLS embeddings for all OTUs (checkpoint SHA-256 starts `fbee3c71` and ends `fb404`) | E2b features |
 
-All data are public and rebuilt by `science/run.sh data`. Outputs are written to `data/science/` and are not committed.
+All data are public and can be rebuilt with `science/run.sh data`. Outputs are written to `data/science/` and are not committed.
 
 ## 3. Practice
 
-1. **Specification before analysis.** Each experiment's split, target, metric, pass mark and negative control are written in the script's docstring and committed before the first run. These are local commits, not an external preregistration. E1 had already used the same samples.
+1. **Specification before analysis.** Each script states its split, target, metric, pass mark and negative control, and is committed before the first run. The specifications are not externally preregistered, and E1 had already used the same samples.
 2. **Recovery before inference.** New models must recover known parameters from simulated data before their results count.
-3. **Uncertainty by site.** Intervals come from bootstrapping whole sites (or whole families in E2/E2b), never individual samples.
-4. **Negative controls.** Weather is shuffled within site × calendar quarter, dates within site, and sequences across OTUs.
-5. **Multiplicity.** The three primaries (E0d, E3, E2b) are Holm-corrected together. Everything else is secondary.
-6. **Failures are recorded.** A changed pass mark makes a new experiment.
+3. **Uncertainty by site.** Intervals come from bootstrapping whole sites, or whole families in E2 and E2b.
+4. **Negative controls.** Weather is shuffled within site and calendar quarter, dates within site, and sequences across OTUs.
+5. **Multiplicity.** The three primary tests (E0d, E3, E2b) are Holm-corrected together. All other tests are secondary.
+6. **Complete reporting.** Failed and invalid runs are recorded. A changed pass mark makes a new experiment.
 
-| Experiment | Spec frozen | Result recorded |
+| Experiment | Specification | Result |
 |---|---|---|
 | E0d | `863313a` | `10041a2` |
 | E3 | `b5d47cb` | `cbff7b5` |
 | E2b | `53a13cc` | `8a38e51` |
 | E3b | `2588a13` | `0e99947` |
+| E3c | `ec54ed1` | Not yet run |
 
 ## 4. Methods and results
 
-### 4.1 Reproduction gate
+### 4.1 Reproduction
 
-The rebuilt data reproduced E0c and E2 exactly. E0c: achieved forward R² 0.247; near-time ceiling 0.679 (only 29 pairs); week-scale headroom 0.075 (-0.063 to 0.209). E2: DNA minus taxonomy -0.00806.
+The rebuilt data reproduced E0c and E2 exactly.
 
-### 4.2 E0d: noise floor (C1). Invalid
+| Quantity | Value |
+|---|---|
+| E0c forward R² | 0.247 |
+| E0c near-time ceiling, from 29 pairs | 0.679 |
+| E0c week-scale headroom | 0.075 (−0.063 to 0.209) |
+| E2 DNA minus taxonomy | −0.00806 |
 
-**Design.** Target: log rarefied richness at 1,000 reads (1,556 samples, 33 sites). Counting noise: variance over 20 multinomial read resamples per sample. Model per site: annual harmonics + Ornstein-Uhlenbeck process (variance s², one timescale τ shared across sites, chosen by summed REML on a 1 to 365 day grid) + white noise (n²). Exact Gaussian REML. Primary: fast share H = (n² − counting noise) / within-site variance.
+### 4.2 E0d, noise floor (C1)
 
-**Result.** H = 0.74 (0.69 to 0.79). **The run is invalid by its frozen rule:**
-- Persistent variance was recovered at 1.27× truth (limit 1.10).
-- It survived date shuffling (0.27 shuffled vs 0.25 real), so at roughly weekly sampling the persistent component cannot be identified.
+**Outcome.** Invalid.
 
-**Descriptive findings that survive:**
-- Counting noise in the rarefied target is effectively zero (share < 0.0001), so the fast component is biological or laboratory variation, not read sampling. There are no lab replicates to separate the two.
-- Taylor's law slope for per-OTU relative abundance within sites is 1.88 (1.85 to 1.90), near 2. This is the signature of multiplicative environmental fluctuation rather than Poisson sampling, consistent with fluctuating-growth models (arXiv:2609.39419).
+**Design.** The target is log rarefied richness at 1,000 reads (1,556 samples, 33 sites). Counting noise is the variance over 20 multinomial read resamples per sample. Each site is modelled with annual harmonics, an Ornstein-Uhlenbeck process (variance s²) and white noise (variance n²). The process timescale τ is shared across sites and chosen by summed REML on a grid of 1 to 365 days. The primary quantity is the fast share H = (n² − counting noise) / within-site variance.
 
-### 4.3 E3: release physics (C2). Passed
+**Result.** H = 0.74 (0.69 to 0.79). The run is invalid under its own rule for two reasons.
 
-**Groups**, after Elbert et al. (2007, *ACP* 7:4569):
-- Active wet discharge (AW): Agaricomycetes, Sordariomycetes, Leotiomycetes, Pezizomycetes.
-- Dry-released conidia (DD): 14 listed genera, 10 present in the data. *Cladosporium* holds 72% of the group's reads, *Alternaria* 21% and *Aspergillus* 4%. *Epicoccum*, *Botrytis*, *Pithomyces* and *Ulocladium* match no OTU. Genus overrides class.
-- 59% of reads were assigned to a group.
+- Persistent variance was recovered at 1.27 times the true value, above the limit of 1.10.
+- Persistent variance survived date shuffling (0.27 shuffled, 0.25 real), so it cannot be identified at roughly weekly sampling.
+
+**Descriptive findings.**
+
+- Counting noise in the rarefied target is effectively zero (share below 0.0001). The fast component is therefore biological or laboratory variation. Without laboratory replicates, the two cannot be separated.
+- The Taylor's law slope for per-OTU relative abundance within sites is 1.88 (1.85 to 1.90). A slope near 2 indicates multiplicative environmental fluctuation and is consistent with fluctuating-growth models (arXiv 2609.39419).
+
+### 4.3 E3, release physics (C2)
+
+**Outcome.** Passed.
+
+**Groups.** Definitions follow Elbert et al. (2007, *Atmospheric Chemistry and Physics* 7, 4569). Together the groups hold 59% of reads.
+
+| Group | Members |
+|---|---|
+| Active wet discharge (AW) | Agaricomycetes, Sordariomycetes, Leotiomycetes, Pezizomycetes |
+| Dry-released conidia (DD) | 14 listed genera, of which 10 occur in the data. Genus overrides class |
+
+*Cladosporium* holds 72% of DD reads, *Alternaria* 21% and *Aspergillus* 4%. *Epicoccum*, *Botrytis*, *Pithomyces* and *Ulocladium* match no OTU.
 
 **Target.** r = log((AW + 0.5) / (DD + 0.5)) per sample. Sequencing depth largely cancels.
 
-**Index.** The mean of five within-site standardised signals, with signs fixed in advance from release physics:
-- \+ night rain (days 0 to 2)
-- \+ night humidity (days 0 to 2)
-- \+ daily minimum humidity
-- − maximum gust
-- − daytime boundary-layer height
+**Index.** The index is the mean of five signals standardised within site. Signs were fixed in advance from release physics.
 
-**Model.** OLS with site intercepts, site annual harmonics and log depth. 1,706 samples, 35 sites.
+| Signal | Window | Sign |
+|---|---|---|
+| Night rain | Days 0 to 2 | + |
+| Night humidity | Days 0 to 2 | + |
+| Daily minimum humidity | Day 0 | + |
+| Maximum gust | Day 0 | − |
+| Daytime boundary-layer height | Day 0 | − |
 
-**Primary.** Index coefficient 0.63 (0.42 to 0.88). It exceeded all 200 within site × quarter shuffles (p = 0.005, the minimum attainable). It passes after Holm correction across the three primaries.
+**Model.** Ordinary least squares with site intercepts, site annual harmonics and log depth, fitted to 1,706 samples from 35 sites.
 
-**Secondary:**
+**Primary result.** The index coefficient is 0.63 (0.42 to 0.88). It exceeded all 200 shuffles within site and quarter (p = 0.005, the minimum attainable) and passes after Holm correction.
 
-| Quantity | Estimate (95% site-bootstrap) |
+**Secondary results.**
+
+| Quantity | Estimate (95% site bootstrap) |
 |---|---|
 | Log dry-released share | −0.50 (−0.69 to −0.33) |
 | Log wet-discharged share | 0.13 (−0.03 to 0.32) |
 | Log richness | −0.34 (−0.43 to −0.24) |
-| Minimum humidity, in joint model | 0.26 (0.00 to 0.50) |
-| Maximum gust, in joint model | −0.16 (−0.29 to −0.03) |
-| Night rain, night humidity, boundary layer, in joint model | intervals include 0 |
-| Forward dELPD over the E1b baseline | 0.006 (−0.006 to 0.017); beats 98% of shuffles |
+| Minimum humidity, joint model | 0.26 (0.00 to 0.50) |
+| Maximum gust, joint model | −0.16 (−0.29 to −0.03) |
+| Night rain, night humidity and boundary layer, joint model | All intervals include 0 |
+| Forward dELPD over the E1b baseline | 0.006 (−0.006 to 0.017), above 98% of shuffles |
 
-### 4.4 E3b: robustness. Passed
+### 4.4 E3b, robustness of E3
 
-| Variant | Coefficient (95%) |
+**Outcome.** Passed.
+
+| Variant | Coefficient (95% interval) |
 |---|---|
 | Without Africa | 0.55 (0.32 to 0.81) |
 | Without the Americas | 0.76 (0.53 to 1.03) |
@@ -107,69 +130,65 @@ The rebuilt data reproduced E0c and E2 exactly. E0c: achieved forward R² 0.247;
 | Wet signals only | 0.41 (0.16 to 0.65) |
 | Dry signals only | 0.32 (0.15 to 0.53) |
 
-### 4.5 E2b: foundation-model embeddings (C3). Invalid and failed
+### 4.5 E2b, pretrained embeddings (C3)
 
-**Design.** E2 unchanged (3,592 OTUs, 288 families, five folds of whole families, identical towers, tuning, seeds and five permuted controls). The only change is that the 5-mer matrix is replaced by frozen BarcodeMAE+ embeddings.
+**Outcome.** Invalid, and the primary test failed.
 
-**Sanity check (failed).** Leave-one-out 1-NN genus accuracy was 0.874 for embeddings vs 0.899 for 5-mers. By the frozen rule this invalidates the run.
+**Design.** The E2 protocol is unchanged (3,592 OTUs, 288 families, five folds of whole families, five permuted controls). Frozen BarcodeMAE+ embeddings replace the 5-mer matrix.
 
-**Primary (failed in any case).** Embedding minus taxonomy −0.0095 (−0.0128 to −0.0067). Permuted controls fell between −0.0100 and −0.0081. Embedding plus taxonomy was worse still: −0.022 (−0.042 to −0.011).
+**Sanity check.** Leave-one-out 1-NN genus accuracy was 0.874 for embeddings and 0.899 for 5-mers. This invalidates the run under its own rule.
 
-**Interpretation.** Under both representations, the ITS barcode carries no detectable information about where unseen families occur beyond what higher taxonomy gives. The encoder saw UNITE taxonomy during pretraining, so even a pass would only have meant that DNA-derived features help where only DNA is known.
+**Primary result.** Embedding minus taxonomy was −0.0095 (−0.0128 to −0.0067), and permuted controls fell between −0.0100 and −0.0081. Embedding plus taxonomy scored −0.022 (−0.042 to −0.011).
+
+**Interpretation.** Neither representation shows detectable information about where unseen families occur beyond higher taxonomy. The encoder saw UNITE taxonomy during pretraining, which limits what a pass could have shown.
 
 ## 5. Synthesis
 
-1. **Weather shapes composition through release physics.** The wet-to-dry ratio responds to humidity and turbulence in the direction mechanism predicts, at global scale and with independent DNA-based data. The effect is robust to region, grouping, depth and index construction.
-2. **The aggregate target hid the signal, but not by cancellation.** Richness itself declines under humid, calm conditions. E1 failed because weather explains composition, not near-term totals: forward skill is near zero.
-3. **The barcode does not encode biogeography beyond taxonomy**, for either a simple or a pretrained representation.
-4. **Weekly sampling cannot separate persistent from fast dynamics.** Any noise-ceiling claim needs replicates or denser time series.
+1. **Composition responds to weather as release physics predicts.** The wet-to-dry ratio rises in humid, calm conditions. The effect is stable across regions, groupings, sequencing depth and index construction.
+2. **Richness falls in humid, calm conditions.** The cancellation proposed in C2 is not supported. Near-term forecast skill remains close to zero.
+3. **The ITS barcode adds no detectable biogeographic signal beyond taxonomy** in either representation tested.
+4. **Weekly sampling cannot separate persistent from fast dynamics.** A noise ceiling requires replicates or denser time series.
 
-## 6. Limitations and threats to validity
+## 6. Limitations
 
-- **Mechanism versus measurement.** Humidity may change how efficiently the sampler collects dry spores, or how well their DNA is extracted. A collection artefact would produce the same sign. This is the most important alternative to rule out.
-- **Asymmetric effect.** The ratio moves mostly because dry conidia fall. The rise in wet-discharged taxa alone is not significant.
-- **Coarse forcing.** ERA5 resolves about 25 to 30 km and hourly boundary layers. Local microclimate is not observed.
-- **Effect size.** Variance explained and effects in physical units are not yet reported.
-- **One dominant genus.** The dry group is mostly *Cladosporium*, and E3b never removed it.
-- **Group definitions.** Class-level assignment is coarse. Some AW classes contain splash- or slime-dispersed asexual taxa, and 41% of reads are unassigned.
-- **Single dataset.** There is no independent replication, and the code has not yet been reviewed by a second analyst.
-- **Prior knowledge.** That dry conidia decline with humidity is established in aerobiology. The contribution is the DNA-based, multi-continent, pre-specified test of the mechanism split, and the link to the failure of richness forecasts.
-- **E2/E2b scope.** Only common OTUs with known families were tested, not truly unnamed lineages. Fine-tuned (rather than frozen) encoders were not tested.
+- **Collection effects.** Humidity may change how efficiently the sampler collects dry spores or how well their DNA is extracted. Either would produce the same sign as E3. E3c is designed to test this.
+- **Asymmetric effect.** The ratio moves mainly because dry conidia decline. The rise in wet-discharged taxa alone is not significant.
+- **Dominant genus.** The dry group is mostly *Cladosporium*, and E3b did not test its removal. E3c does.
+- **Weather resolution.** ERA5 resolves about 25 to 30 km. Local microclimate is not observed.
+- **Effect size.** Variance explained and effects in physical units are not reported.
+- **Group definitions.** Assignment by class is coarse. Some AW classes contain splash-dispersed or slime-dispersed asexual taxa, and 41% of reads are unassigned.
+- **Single dataset.** The results have not been replicated on independent data.
+- **Prior knowledge.** The decline of dry conidia with humidity is established in aerobiology. This work adds a DNA-based test across continents with a specification fixed before analysis.
+- **Scope of E2 and E2b.** Only common OTUs with known families were tested. Unnamed lineages and fine-tuned encoders were not.
 
-## 7. Next steps, in priority order
-
-1. Independent code review of `e3_release_physics.py` and `e3b_release_robustness.py`.
-2. Report variance explained, and effects per physical unit (e.g. per 10% minimum humidity).
-3. A frozen sampler-artefact test, e.g. whether non-fungal reads or spore size show the same humidity response.
-4. Replication on an independent record: national spore-count networks, or archived aerosol filters (*Nat. Commun.* 2025, doi:10.1038/s41467-025-67676-7).
-5. Manuscript: methods from the frozen docstrings, Figures `fig_release` and `fig_embeddings`, and spec commit times.
-
-Deferred and out of scope for this paper: wind footprints (E4), source inversion (E5), sampler placement (E6), and OCELOT-scale pretraining.
-
-## 8. Reproduce
+## 7. Reproduction
 
 ```bash
-science/run.sh setup        # pinned environment in .venv
-science/run.sh data         # GSSP, daily and hourly ERA5, GBIF taxonomy
-science/run.sh e0c          # reproduction gate
-science/run.sh e0d          # noise floor
-science/run.sh e3           # release physics
-science/run.sh e3b          # robustness
-# E2b embeddings: separate environment (torch 2.1.1, torchtext 0.16.1, transformers 4.29.2, pyarrow<18)
-MAE_REPO=<BarcodeMAE-plus clone> MAE_CKPT=<its/checkpoint_encoder.pt> python science/data/embed_barcodes.py
-science/run.sh e2b
+science/run.sh setup   # environment
+science/run.sh data    # download and build tables
+science/run.sh e0c     # reproduction check
+science/run.sh e0d     # noise floor
+science/run.sh e3      # release physics
+science/run.sh e3b     # robustness
 .venv/bin/python science/figures/fig_release.py
+```
+
+E2b needs a separate environment with torch 2.1.1, torchtext 0.16.1, transformers 4.29.2 and pyarrow below 18, plus a clone of BarcodeMAE-plus and its encoder checkpoint.
+
+```bash
+MAE_REPO=<clone> MAE_CKPT=<checkpoint_encoder.pt> python science/data/embed_barcodes.py
+science/run.sh e2b
 .venv/bin/python science/figures/fig_embeddings.py
 ```
 
-Results: `data/science/<id>_results.json`. Figures: `data/science/figures/`.
+Results are written to `data/science/<id>_results.json` and figures to `data/science/figures/`.
 
-## 9. Files
+## 8. Files
 
-| Path | Role |
+| Path | Contents |
 |---|---|
 | `science/README.md` | Experiment table and rules |
-| `science/research_directions.md` | Literature survey that motivated C1 to C3 |
-| `science/data/` | Download, table build, taxonomy, hourly physics, embeddings |
-| `science/experiments/` | One frozen script per experiment |
-| `science/figures/` | Figure scripts reading only result files |
+| `science/research_directions.md` | Literature survey behind C1 to C3 |
+| `science/data/` | Download, table build, taxonomy, hourly weather and embeddings |
+| `science/experiments/` | One script per experiment |
+| `science/figures/` | Figure scripts |
