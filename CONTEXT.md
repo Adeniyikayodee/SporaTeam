@@ -1,6 +1,6 @@
 # Predictability of airborne fungi: research context
 
-Status as of 9 December 2026. Branch `science-predictability`. This document records the question, data, methods, results and open problems of the computational programme in `science/`, so that collaborators can audit, reproduce and extend it.
+Status as of 12 December 2026. This document records the question, data, methods, results and open problems of the computational programme in `science/`, so that collaborators can audit, reproduce and extend it.
 
 ## 1. Question
 
@@ -24,7 +24,7 @@ We asked why they failed. Three explanations were turned into separate tests, ea
 | Global Spore Sampling Project (Ovaskainen et al. 2024, *Sci. Data* 11:561; *Nature* 2024) | 2,112 samples of airborne fungal DNA from cyclone samplers (24 m³ of air each), 47 sites, 2018 to 2021; 27,954 species-level OTUs with ITS sequences | Response variables |
 | GBIF backbone | Phylum to genus for each OTU name (genus known for 11,565 OTUs, family for 16,798) | Taxonomy, release groups |
 | ERA5 via Open-Meteo archive | Daily weather; hourly boundary-layer height, precipitation, humidity, wind and gusts, reduced to local-solar-time day and night features | Predictors |
-| BarcodeMAE+ (Safari et al., arXiv:2609.35877), UNITE+INSD encoder | Frozen 768-dimension CLS embeddings for all OTUs; checkpoint SHA-256 `fbee3c71…fb404` | E2b features |
+| BarcodeMAE+ (Safari et al., arXiv:2609.35877), UNITE+INSD encoder | Frozen 768-dimension CLS embeddings for all OTUs; checkpoint SHA-256 `fbee3c71...fb404` | E2b features |
 
 All data are public and rebuilt by `science/run.sh data`. Outputs are written to `data/science/` and are not committed.
 
