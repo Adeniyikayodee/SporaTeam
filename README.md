@@ -92,6 +92,10 @@ Spora was built at EcoHack by a team of six, listed alphabetically by surname.
 - [Alexander Tonkin](https://www.linkedin.com/in/alextonkin/)
 - [Josh Zacharias](https://www.linkedin.com/in/josh-zacharias/)
 
+## License
+
+The code is released under the [Apache License 2.0](LICENSE). The datasets keep the licences of their providers.
+
 ## References
 
 1. [Global Spore Sampling Project, *Nature*, 2024](https://www.nature.com/articles/s41586-024-07658-9)
