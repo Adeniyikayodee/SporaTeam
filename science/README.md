@@ -59,3 +59,4 @@ The old gate (E3 onward only if E1 or E2 passes) is replaced: E3 and E2b are new
 | `requirements.txt` | Pinned packages |
 | `data/` | Download and table building |
 | `experiments/` | One frozen script per experiment |
+| `simulations/` | Checks on simulated outcomes |
