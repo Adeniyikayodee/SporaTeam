@@ -43,7 +43,7 @@ All data are public and can be rebuilt with `science/run.sh data`. Outputs are w
 | E3 | `b5d47cb` | `cbff7b5` |
 | E2b | `53a13cc` | `8a38e51` |
 | E3b | `2588a13` | `0e99947` |
-| E3c | `ec54ed1` | Not yet run |
+| E3c | `ec54ed1` | Section 4.5 |
 
 ## 4. Methods and results
 
@@ -130,7 +130,24 @@ The rebuilt data reproduced E0c and E2 exactly.
 | Wet signals only | 0.41 (0.16 to 0.65) |
 | Dry signals only | 0.32 (0.15 to 0.53) |
 
-### 4.5 E2b, pretrained embeddings (C3)
+### 4.5 E3c, sampler artefact test
+
+**Outcome.** The primary test failed and is inconclusive. The run passed its validity check.
+
+**Design.** A sampler responds only to weather during collection. The primary test asks whether the weather index for days 2 to 3 before sampling predicts the ratio after adjustment for weather on the day before, the day of and the day after sampling. Three secondary tests repeat E3 under other conditions. The plan is [registered on OSF](https://doi.org/10.17605/OSF.IO/WBZV5).
+
+| Test | Coefficient (95% interval) | Samples | Sites | Outcome |
+|---|---|---|---|---|
+| H1, earlier weather (primary) | 0.23 (−0.07 to 0.53) | 1,682 | 35 | Failed |
+| H2, under 1 mm of rain | 0.33 (−0.21 to 0.90) | 742 | 31 | Failed |
+| H3, adjusted for temperature | 0.63 (0.40 to 0.89) | 1,682 | 35 | Passed |
+| H4, without *Cladosporium* | 0.88 (0.56 to 1.21) | 1,626 | 35 | Passed |
+
+**Interpretation.** A sampler effect is not excluded. Power for H1 was 0.42 at a coefficient of 0.3 and 0.90 at 0.6, so the test cannot rule out a small effect of earlier weather. The association is not explained by temperature or by *Cladosporium* alone.
+
+**Exploratory contrast.** The log ratio of *Alternaria* to *Cladosporium* falls as the weather index rises (−0.49, −0.89 to −0.13, 1,287 samples, 30 sites). *Alternaria* has the larger spores. Size-dependent release, deposition or collection could each produce this pattern.
+
+### 4.6 E2b, pretrained embeddings (C3)
 
 **Outcome.** Invalid, and the primary test failed.
 
@@ -144,16 +161,16 @@ The rebuilt data reproduced E0c and E2 exactly.
 
 ## 5. Synthesis
 
-1. **Composition responds to weather as release physics predicts.** The wet-to-dry ratio rises in humid, calm conditions. The effect is stable across regions, groupings, sequencing depth and index construction.
+1. **Composition responds to weather as release physics predicts.** The wet-to-dry ratio rises in humid, calm conditions. The effect is stable across regions, groupings, sequencing depth and index construction, and holds without *Cladosporium* and after adjustment for temperature. A sampler effect is not excluded.
 2. **Richness falls in humid, calm conditions.** The cancellation proposed in C2 is not supported. Near-term forecast skill remains close to zero.
 3. **The ITS barcode adds no detectable biogeographic signal beyond taxonomy** in either representation tested.
 4. **Weekly sampling cannot separate persistent from fast dynamics.** A noise ceiling requires replicates or denser time series.
 
 ## 6. Limitations
 
-- **Collection effects.** Humidity may change how efficiently the sampler collects dry spores or how well their DNA is extracted. Either would produce the same sign as E3. E3c is designed to test this.
+- **Collection effects.** Humidity may change how efficiently the sampler collects dry spores or how well their DNA is extracted. Either would produce the same sign as E3, and E3c did not rule them out.
 - **Asymmetric effect.** The ratio moves mainly because dry conidia decline. The rise in wet-discharged taxa alone is not significant.
-- **Dominant genus.** The dry group is mostly *Cladosporium*, and E3b did not test its removal. E3c does.
+- **Rain.** The association was not confirmed in samples with under 1 mm of rain, where the interval is wide.
 - **Weather resolution.** ERA5 resolves about 25 to 30 km. Local microclimate is not observed.
 - **Effect size.** Variance explained and effects in physical units are not reported.
 - **Group definitions.** Assignment by class is coarse. Some AW classes contain splash-dispersed or slime-dispersed asexual taxa, and 41% of reads are unassigned.
@@ -170,6 +187,7 @@ science/run.sh e0c     # reproduction check
 science/run.sh e0d     # noise floor
 science/run.sh e3      # release physics
 science/run.sh e3b     # robustness
+science/run.sh e3c     # sampler artefact test
 .venv/bin/python science/figures/fig_release.py
 ```
 

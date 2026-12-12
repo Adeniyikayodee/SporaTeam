@@ -22,14 +22,15 @@ The experiments use 2,112 air samples collected at 47 sites from 2018 to 2021 by
 | E2b | Do pretrained DNA embeddings improve on E2? | Invalid, sanity check failed |
 | E3 | Do wet-discharged and dry-released fungi respond to weather as release physics predicts? | Passed, coefficient 0.63 (95% interval 0.42 to 0.88) |
 | E3b | Is E3 robust to region, grouping and depth? | Passed |
-| E3c | Could E3 be a sampler artefact or a single-genus effect? | Specified, not yet run |
+| E3c | Could E3 be a sampler artefact? | Inconclusive, primary test failed with 0.23 (95% interval −0.07 to 0.53) |
+| E3c | Does E3 hold without *Cladosporium* and after adjustment for temperature? | Passed, 0.88 and 0.63 |
 
 In humid, calm conditions the mix shifts toward wet-discharged fungi, mainly because dry-released spores decline. Forecast skill is close to zero.
 
 ### Limitations
 
-- Humidity may change how well the sampler collects dry spores. E3c tests this and is [registered on OSF](https://doi.org/10.17605/OSF.IO/WBZV5).
-- *Cladosporium* supplies 72% of reads in the dry-released group.
+- Humidity may change how well the sampler collects dry spores. E3c, [registered on OSF](https://doi.org/10.17605/OSF.IO/WBZV5), did not rule this out.
+- The association was not confirmed in samples with little rain.
 - All results come from one dataset and have not been replicated.
 
 Methods, estimates and open problems are in [CONTEXT.md](CONTEXT.md).
